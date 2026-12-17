@@ -29,6 +29,8 @@ The Fix: Verified active contexts and explicitly reset the context to re-establi
 kubectl config get-contexts
 kubectl config use-context docker-desktop
 ```
+<img width="2368" height="1753" alt="Air-Gap_Verification_Terminal" src="https://github.com/user-attachments/assets/f26baf1e-dfbd-484d-a0aa-0c18b6315520" />
+
 
 ## 🚀 Phase 3: Argo CD Deployment & The Air-Gap Challenge
 1. Bypassing the CRD Annotation Limit
@@ -79,6 +81,7 @@ Persistent Volume Claim (k8s/pvc.yaml): Claimed 1Gi (nginx-logs-pvc, ReadWriteOn
 ConfigMap (k8s/configmap.yaml): Injected a custom index.html (nginx-website-code) into /usr/share/nginx/html.
 
 Deployment & Service (k8s/deployment.yaml): Tied the Nginx container, PVC, and ConfigMap together and exposed it via a NodePort service (nginx-gitops-service) on port 30080.
+<img width="2516" height="1264" alt="Screenshot 2026-03-31 194051" src="https://github.com/user-attachments/assets/b0043d60-2324-47e7-a03c-b70b3900a110" />
 
 Troubleshooting: Gitea URL Credential Encoding
 The Issue: Pushing commits to the local Gitea remote failed authentication because the password contained an @ character, which Git parsed as the host delimiter.
@@ -88,6 +91,7 @@ The Fix: URL-encoded the @ character as %40 in the remote URL:
 ```Bash
 git remote set-url origin http://<GIT_USER>:<URL_ENCODED_PASSWORD>@localhost:3000/<GIT_USER>/nginx-gitops-demo.git
 ```
+<img width="2634" height="1536" alt="Docker_Desktop_Deployment_ _Git_Push" src="https://github.com/user-attachments/assets/1f5083b4-45d6-4063-818a-7954ddb55efc" />
 
 ## 🛠️ Phase 5: Operations & Local Access Recovery
 When resuming the lab after a host reboot:
@@ -116,7 +120,8 @@ Stale Webpage Version: Force a browser hard refresh (Ctrl+F5) to clear local cac
 
 Empty Namespace / OutOfSync: In the Argo CD UI, click Refresh, then Sync (check Replace if manifests need to be forced back into the cluster).
 
-(See screenshots in /images/ for Argo CD sync status and UI.)
+<img width="2866" height="1408" alt="Argo_CD_Application_Details_Tree" src="https://github.com/user-attachments/assets/6cd52458-a5e1-4377-abd1-b0e3147c733c" />
+
 
 ## 🔮 Future Scope
 This lab covers the **Continuous Deployment (CD)** layer via Argo CD. A future iteration would introduce a **Continuous Integration (CI)** runner (e.g., Gitea Actions) to automate manifest linting, container image builds, and security scanning before Argo CD syncs changes.
